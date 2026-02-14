@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ถึงแตงโมสุดที่ร๊ากกกกก 💌</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: linear-gradient(to top right, #ffe6f0, #ffd6e0);
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    #envelope {
+      width: 120px;
+      height: 80px;
+      background: #fff;
+      border: 2px solid #ff4d88;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      z-index: 2;
+    }
+
+    #envelope:hover {
+      transform: scale(1.05);
+    }
+
+    #envelope::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 50%;
+      top: 0;
+      background: #ff4d88;
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+    }
+
+    #letter {
+      display: none;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 90%;
+      max-width: 400px;
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(255, 105, 135, 0.3);
+      font-size: 20px;
+      line-height: 1.6;
+      color: #333;
+      white-space: pre-wrap;
+      z-index: 2;
+      animation: slideUp 1s ease-out forwards;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-50%); }
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff4d88;
+      font-size: 20px;
+      animation: floatUp 4s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1em;
+      background: #ff4d88;
+      animation: blink 1s infinite;
+      vertical-align: bottom;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="envelope" onclick="openLetter()" title="คลิกเพื่อเปิดจดหมาย 💌"></div>
+  <div id="letter"><span id="text"></span><span class="cursor"></span></div>
+
+  <script>
+    const letter = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+    const textEl = document.getElementById("text");
+
+    const message = `ถึงเบบี๋ที่รักของเค้าา...
+
+เค้ารู้สึกดีกัยอ้วนมากๆเลยนะ อ้วนน่ารักมากๆ
+เค้าอยากดูแล อยากอยู่ข้างๆ เวลาอ้วนยิ้ม หรือแม้แต่ตอนอ้วนร้องไห้
+อยากอยู่ด้วยตลอดเวลา คิดถึงจนแทบไม่อยากห่าง
+ถึงเราจะคุยกันไม่นาน แต่เค้าก็จริงจัง เทใจให้หมดแล้วละ555
+เค้าอยากเป็นคนที่ทำให้อ้วนมีความสุข 
+
+เค้าอยากขอ... เป็นแฟนกับเค้าได้ไหม?
+
+ให้โอกาสเค้าดูแลหัวใจของอ้วนได้ไหมครับ 🥺💐`;
+
+    function openLetter() {
+      envelope.style.display = "none";
+      letter.style.display = "block";
+      typeWriter();
+      launchHearts();
+    }
+
+    let i = 0;
+    function typeWriter() {
+      if (i < message.length) {
+        textEl.innerHTML += message[i] === "\n" ? "<br>" : message[i];
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+
+    function launchHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 14) + "px";
+        heart.innerText = "💖";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
+
